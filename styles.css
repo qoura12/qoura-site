@@ -536,3 +536,6 @@ p { text-wrap: pretty; }
   .art { padding: 44px 0 40px 36px; }
   .states li { gap: 8px; font-size: .875rem; }
 }
+
+/* ---------- Real app screenshots ---------- */
+.phone__screen img.phone__shot { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
