@@ -2,13 +2,15 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-     Edit these two values only (number and prefilled message).
+     Edit these two values only.
      WHATSAPP_NUMBER: digits only, with country code, no + or spaces.
                       Example for Egypt: 201234567890
+     While it is still the bracketed placeholder, links keep the placeholder.
      ------------------------------------------------------------------ */
   var WHATSAPP_NUMBER = '201145237482';
   var WHATSAPP_MESSAGE = 'السلام عليكم، حابب أعرف أكتر عن تطبيق قوره لإدارة الجيم.';
 
+  var hasRealNumber = /^\d{8,15}$/.test(WHATSAPP_NUMBER);
   var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WHATSAPP_MESSAGE);
 
   // Every WhatsApp button opens the same prefilled Arabic message.
@@ -17,6 +19,13 @@
     link.setAttribute('target', '_blank');
     link.setAttribute('rel', 'noopener');
   });
+
+  // Show the number as text once a real one is set.
+  if (hasRealNumber) {
+    document.querySelectorAll('[data-wa-number]').forEach(function (el) {
+      el.textContent = '+' + WHATSAPP_NUMBER;
+    });
+  }
 
   // Reveal sections as they scroll into view.
   var revealEls = document.querySelectorAll('.reveal');

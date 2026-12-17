@@ -349,39 +349,63 @@ p { text-wrap: pretty; }
   gap: 24px;
   overflow-x: auto;
   padding-block: 8px 16px;
-  padding-inline: 2px;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
 .phones:focus-visible { outline-offset: 6px; }
 
-.phone { flex: 0 0 min(240px, 68vw); min-width: 0; scroll-snap-align: center; }
+.phone { flex: 0 0 min(230px, 66vw); scroll-snap-align: center; }
 
 .phone__frame {
-  padding: 9px;
+  aspect-ratio: 9 / 19;
+  padding: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 36px;
+  border-radius: 38px;
 }
 
 .phone__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 38px 16px 18px;
   overflow: hidden;
   background: var(--bg);
-  border-radius: 28px;
-  line-height: 0;
+  border-radius: 29px;
 }
-.phone__screen img { width: 100%; height: auto; }
+.phone__screen::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 64px;
+  height: 18px;
+  background: var(--surface);
+  border-radius: 999px;
+}
+.phone__screen img { width: 100%; height: 100%; object-fit: cover; }
 
-@media (min-width: 740px) {
-  .phones {
-    justify-content: center;
-    gap: clamp(20px, 3.4vw, 40px);
-    overflow: visible;
-    padding-block: 28px;
-  }
-  .phone { flex: 0 1 260px; }
-  .phone--mid { transform: translateY(-26px); }
+.phone__skeleton { display: grid; gap: 10px; align-content: start; }
+.sk { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.sk--title { height: 14px; width: 46%; background: var(--border); border: 0; border-radius: 6px; margin-block-end: 8px; }
+.sk--row { height: 46px; }
+.sk--qr { aspect-ratio: 1; width: 72%; margin-inline: auto; border-radius: 14px; border-color: var(--gold); border-style: dashed; background: transparent; }
+.sk--bars { height: 110px; }
+
+.phone__hint {
+  margin-block-start: auto;
+  color: var(--muted);
+  font-size: .875rem;
+  text-align: center;
+}
+
+@media (min-width: 840px) {
+  .phones { justify-content: center; gap: 36px; overflow: visible; padding-block: 24px; }
+  .phone { flex-basis: 250px; }
+  .phone--mid { transform: translateY(-24px); }
 }
 
 /* ---------- Who it is for ---------- */
@@ -436,19 +460,13 @@ p { text-wrap: pretty; }
 
 .price-card__name { font-size: 1.5rem; line-height: 1.5; }
 .price-card__value {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px 14px;
   margin-block: 14px 10px;
   color: var(--gold);
   font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 4.25rem);
   font-weight: 700;
   line-height: 1.3;
 }
-.price-card__num { font-size: clamp(3.75rem, 16vw, 5.5rem); line-height: 1.1; }
-.price-card__unit { font-size: clamp(1.25rem, 4.6vw, 1.6rem); color: var(--text); font-weight: 500; }
 .price-card__note {
   display: flex;
   align-items: center;
@@ -485,8 +503,7 @@ p { text-wrap: pretty; }
 .cta__title { font-size: clamp(2rem, 5.4vw, 3.25rem); font-weight: 700; line-height: 1.4; }
 .cta__text { margin: 12px auto 32px; max-width: 30em; color: var(--muted); font-size: 1.125rem; }
 .cta__number { margin-block-start: 24px; color: var(--muted); font-size: .9375rem; }
-.cta__digits { color: var(--text); font-weight: 500; unicode-bidi: isolate; text-decoration: none; border-bottom: 1px solid var(--border); }
-.cta__digits:hover { color: var(--gold); border-color: var(--gold); }
+.cta__digits { color: var(--text); font-weight: 500; unicode-bidi: isolate; }
 
 @media (max-width: 559px) {
   .cta::before, .cta::after { display: none; }
@@ -520,37 +537,5 @@ p { text-wrap: pretty; }
   .states li { gap: 8px; font-size: .875rem; }
 }
 
-/* ---------- Every screen size ---------- */
-/* Very narrow phones (320px) */
-@media (max-width: 359px) {
-  :root { --gutter: 16px; }
-  .hero__title { font-size: 2.2rem; }
-  .btn { padding: 0 20px; }
-  .card, .panel { padding: 20px; }
-  .states li span:last-child { display: none; }
-  .states li { grid-template-columns: auto 1fr; }
-  .price-card__note { flex-wrap: wrap; }
-}
-
-/* Tablets: keep the hero text readable, center the art */
-@media (min-width: 600px) and (max-width: 919px) {
-  .hero__copy { max-width: 560px; }
-  .art { max-width: 480px; }
-}
-
-/* Short landscape phones: don't waste the first screen */
-@media (max-height: 480px) and (orientation: landscape) {
-  .hero { padding-block-end: 64px; }
-  .hero__logo { margin-block-end: 24px; }
-}
-
-/* Large desktops and TVs */
-@media (min-width: 1500px) {
-  :root { --wrap: 1240px; --space-section: 150px; }
-  body { font-size: 1.1875rem; }
-  .hero__title { font-size: 5.25rem; }
-}
-@media (min-width: 2000px) {
-  :root { --wrap: 1360px; }
-  body { font-size: 1.3125rem; }
-}
+/* ---------- Real app screenshots ---------- */
+.phone__screen img.phone__shot { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
