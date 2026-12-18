@@ -511,10 +511,19 @@ p { text-wrap: pretty; }
 
 /* ---------- Footer ---------- */
 .footer { border-block-start: 1px solid var(--border); padding-block: 32px; }
-.footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .footer__brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; direction: ltr; }
 .footer__brand img { width: 34px; height: auto; }
-.footer__copy { color: var(--muted); font-size: .9375rem; }
+.footer__contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; color: var(--muted); font-size: .9375rem; }
+.footer__contact li { display: flex; align-items: center; gap: 8px; }
+.footer__contact .icon { color: var(--gold); }
+.footer__contact a { color: var(--text); text-decoration: none; direction: ltr; unicode-bidi: isolate; border-block-end: 1px solid transparent; transition: color .2s ease, border-color .2s ease; }
+.footer__contact a:hover { color: var(--gold); border-block-end-color: var(--gold); }
+.footer__copy { margin-block-start: 20px; color: var(--muted); font-size: .9375rem; }
+
+@media (max-width: 559px) {
+  .footer__contact { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal {
