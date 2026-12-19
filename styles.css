@@ -563,14 +563,17 @@ p { text-wrap: pretty; }
   background: var(--surface);
 }
 .made-by__brand { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 20px); min-width: 0; }
-.made-by__logo { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.made-by__logo-link { display: block; flex: none; border-radius: 50%; }
+.made-by__logo-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.made-by__logo { display: block; width: 56px; height: 56px; border-radius: 50%; }
 .made-by__eyebrow { color: var(--muted); font-size: .875rem; line-height: 1.6; }
 .made-by__title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.45; }
 .made-by__title bdi { unicode-bidi: isolate; }
 .made-by__text { margin-block-start: 4px; color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 54ch; }
-.made-by__fb { flex: none; }
+.made-by__actions { display: flex; flex-direction: column; gap: 12px; flex: none; }
 
 @media (max-width: 719px) {
   .made-by__brand { align-items: flex-start; }
-  .made-by__fb { width: 100%; }
+  .made-by__actions { width: 100%; }
+  .made-by__actions .btn { width: 100%; }
 }
