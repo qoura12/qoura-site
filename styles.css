@@ -548,3 +548,29 @@ p { text-wrap: pretty; }
 
 /* ---------- Real app screenshots ---------- */
 .phone__screen img.phone__shot { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* ---------- Made by KOURA ---------- */
+.made-by { padding-block: 0 clamp(56px, 8vw, 96px); }
+.made-by__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 3vw, 32px);
+  padding: clamp(20px, 3.4vw, 30px) clamp(20px, 4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.made-by__brand { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 20px); min-width: 0; }
+.made-by__logo { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.made-by__eyebrow { color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.made-by__title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.45; }
+.made-by__title bdi { unicode-bidi: isolate; }
+.made-by__text { margin-block-start: 4px; color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 54ch; }
+.made-by__fb { flex: none; }
+
+@media (max-width: 719px) {
+  .made-by__brand { align-items: flex-start; }
+  .made-by__fb { width: 100%; }
+}
